@@ -10,7 +10,7 @@ You may also automatically build the binaries and run the tests in one swoop by 
 ```
 make test
 ```
-The test programs will indicate success or failure on the command line. Please see [test/README.md](joy/test/README.md) for more information on blackbox testing.
+The test programs will indicate success or failure on the command line. Please see [test/README.md](https://github.com/cisco/joy/blob/master/test/README.md) for more information on blackbox testing.
 
 ### Windows
 
