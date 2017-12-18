@@ -10,6 +10,6 @@
 
 * [Using Joy](https://github.com/cisco/joy/wiki/Usage)
 
-* [Using Joyq](https://github.com/cisco/joy/wiki/Using-joyq)
+* [Using Sleuth](https://github.com/cisco/joy/wiki/Using-sleuth)
 
 * [Analysis](https://github.com/cisco/joy/wiki/Analysis)
