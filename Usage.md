@@ -16,6 +16,6 @@ To run the packet capture in online mode, use the same command form, but have OP
 [joy]$ sudo bin/joy interface=eth0 bidir=1 output=data.json
 ```
 
-There are many command line options, so instead of typing them all onto the command line, you may want to have the program read a configuration file.  Such a file comes with the distribution, options.cfg.  If you want to change the program defaults (and you probably do, in order to capture exactly the data of interest to you), then make a copy of the configuration file. By making a local copy that has a different name, your configuration will not be clobbered if you update the joy package.
+There are many command line options. Instead of typing them all onto the command line, you may want to have the program read a configuration file.  Such a file comes with the distribution, `install/options.cfg`.  If you want to change the program defaults (and you probably do, in order to capture exactly the data of interest to you), then make a copy of the configuration file. By making a local copy that has a different name, your configuration will not be clobbered if you update the joy package.
 
-You can view run-time options at the command line using the man page that is built and installed automatically as part of the package. See the file joy.1, or after installation, access the man page through `man joy`.
+You can view run-time options at the command line using the man page that is built and installed automatically as part of the package. See the file `doc/joy.1`, or after installation, access the man page through `man joy`.
