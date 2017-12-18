@@ -10,7 +10,7 @@ Only show objects that contain these JSON keys, along with their values. The val
 
 Example:
 ```
-[joy]$ ./sleuth example.json.gz --select "sa, da, pr"
+$ ./sleuth example.json.gz --select "sa, da, pr"
 ```
 This will only show objects that contain the IP source address, destination address and protocol number.
 
