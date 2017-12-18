@@ -1,5 +1,13 @@
 Many examples are within the source code [examples.sh](https://github.com/cisco/joy/blob/master/examples.sh).
 
+Sleuth is a tool designed to allow users to make SQL-like queries on JSON data. The whole solution is broken into 2 parts. First, `sleuth_pkg` is a Python package that can be installed using pip. This package provides the underlying system for performing operations on and manipulating JSON data. The second piece is a Python script named `sleuth` which resides at the top-level of the repository. This is the main entry point for users to interact with Sleuth by issuing command options.
+
+## Command options
+
+#### --select <keys>
+
+Only show objects that contain these JSON keys, along with their values. The values of each key will be shown in their entirety, i.e. if a value is an object, the whole object, and any sub-objects will be displayed.
+
 ## Two-pass queries
 Use two joyq passes over the data files, in which the first pass uses --tls_sec to enrich the JSON records with the info about the security of the TLS sessions, and the second session uses the --where argument to select a particular classification, such as “legacy”, like this: 
 
