@@ -4,7 +4,7 @@ Sleuth is a tool designed to allow users to make SQL-like queries on JSON data. 
 
 ## Command options
 
-#### --select <keys>
+#### --select [keys]
 
 Only show objects that contain these JSON keys, along with their values. The values of each key will be shown in their entirety, i.e. if a value is an object, the whole object, and any sub-objects will be displayed.
 
