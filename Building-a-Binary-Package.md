@@ -3,18 +3,30 @@ Follow the [FPM installation instructions](http://fpm.readthedocs.io/en/latest/i
 
 ## RPM
 On CentOS or RHEL 7, run the following command to ensure all your build dependencies are installed:
-`yum -y install gcc git libcurl libcurl-devel libpcap libpcap-devel make openssl openssl-devel python python2-pip rpm-build ruby rubygems`
+```
+yum -y install gcc git libcurl libcurl-devel libpcap libpcap-devel make openssl openssl-devel python python2-pip rpm-build ruby rubygems
+```
 If you plan to use the default Gzip compression for the JSON output files, run the following as well:
-`yum -y install zlib zlib-devel`
+```
+yum -y install zlib zlib-devel
+```
 NOTE: bzip2 compression is not yet supported and development is in progress.
 Use git to checkout the latest Joy code:
-`git clone https://github.com/cisco/joy.git`
+```
+git clone https://github.com/cisco/joy.git
+```
 Change to the joy subdirectory.
-`cd joy`
+```
+cd joy
+```
 Build the RPM using the master branch:
-`./build_pkg -t rpm`
+```
+./build_pkg -t rpm
+```
 If you want to build Joy from a different branch, checkout that branch and run build_pkg specifying the branch:
-`git checkout your-branch-name; ./build_pkg -t rpm -r your-branch-name`
+```
+git checkout your-branch-name; ./build_pkg -t rpm -r your-branch-name
+```
 
 ## Deb
 
