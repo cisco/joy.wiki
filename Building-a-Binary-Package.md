@@ -31,3 +31,14 @@ git checkout your-branch-name; ./build_pkg -t rpm -r your-branch-name
 ## Deb
 
 ## MacOS X Pkg
+MacOS X includes the OpenSSL library, but depending on how recently you have patched your system, the version may be OpenSSL 0.9.8zh or 1.0.2l.  Run the following command to determine what version of OpenSSL you have:
+```
+openssl version
+```
+Download the appropriate tarball from openssl.org, extract it and prepare the header files.  For example, for OpenSSL 1.0.2l, run the following:
+```
+curl -o openssl-1.0.2l.tar.gz https://www.openssl.org/source/old/1.0.2/openssl-1.0.2l.tar.gz
+tar zxf openssl-1.0.2l.tar.gz
+cd openssl-1.0.2l
+./config
+```
