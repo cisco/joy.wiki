@@ -2,8 +2,9 @@
 
 ### Build and Install
 
+* [Building a Binary Package](https://github.com/cisco/joy/wiki/Building-a-Binary-Package)
+or
 * [Building](https://github.com/cisco/joy/wiki/Building)
-
 * [Installation](https://github.com/cisco/joy/wiki/Installation)
 
 ### Usage
