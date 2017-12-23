@@ -42,3 +42,9 @@ tar zxf openssl-1.0.2l.tar.gz
 cd openssl-1.0.2l
 ./config
 ```
+Download the Joy source-code and build the MacOS X package specifying the path to the OpenSSL header files:
+```
+git clone https://github.com/cisco/joy.git
+cd joy
+./build_pkg -t osxpkg -s ../openssl-1.0.2l/include/
+```
