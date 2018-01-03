@@ -1,4 +1,4 @@
-#### WARNING: THE DEFAULT CONFIGURATION USED BY THE INSTALL SCRIPT WILL PERFORM ONGOING DATA CAPTURE, WHICH WILL RESTART UPON REBOOT.
+#### WARNING: THE DEFAULT CONFIGURATION USED BY THE INSTALL SCRIPT WILL PERFORM ONGOING DATA CAPTURE, WHICH WILL RESTART UPON REBOOT. IT WILL ALSO CREATE A LOCAL joy ACCOUNT ON LINUX AND MAC SYSTEMS THAT WILL OWN ALL DATA FILES.
 If you do not want an ongoing capture, we suggest that you do not use the install script.
 
 To install the package on your system, you will need to first build it. Run the script install-sh (as root, or using sudo) to install the package.  
