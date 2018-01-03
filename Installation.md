@@ -7,7 +7,9 @@ To install the package on your system, you will need to first build it. Run the 
 [joy]$ sudo ./install/install-sh
 ```
 
-If you run the script with no arguments, then the default configuration will be installed into the /usr/local/etc/joy directory. To have a different configuration file installed, then use the -c option to the install script:
+If you run the script with no arguments, the default configuration will be installed into the /usr/local/etc/joy directory and a joy user will be created that will own all data files.  When joy starts as root, it will drop privileges to the joy user.
+
+To have a different configuration file installed, then use the -c option to the install script:
 
 ```
 [joy]$ sudo ./install/install-sh -c full-path-config-file.cfg
