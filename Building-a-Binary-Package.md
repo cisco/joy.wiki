@@ -29,6 +29,32 @@ git checkout your-branch-name; ./build_pkg -t rpm -r your-branch-name
 ```
 
 ## Deb
+On Ubuntu 16.04 LTS, run the following to ensure your build dependencies are installed:
+```
+apt-get update; apt-get install gcc git libcurl3 libcurl4-openssl-dev libpcap0.8 libpcap-dev libssl1.0.0 libssl-dev make python python-pip ruby ruby-ffi
+```
+On Debian Stretch (9.1), run the following to ensure your build dependencies are installed:
+```
+apt-get update; apt-get install gcc git libcurl3 libcurl4-openssl-dev libpcap0.8 libpcap-dev libssl1.0.2 libssl-dev make python python-pip ruby ruby-ffi
+```
+The only difference between the two platforms is the libssl1.0.0 vs. libssl1.0.2 package.
+
+Use git to checkout the latest Joy code:
+```
+git clone https://github.com/cisco/joy.git
+```
+Change to the joy subdirectory.
+```
+cd joy
+```
+Build the Deb package using the master branch:
+```
+./build_pkg -t deb
+```
+If you want to build Joy from a different branch, checkout that branch and run build_pkg specifying the branch:
+```
+git checkout your-branch-name; ./build_pkg -t deb -r your-branch-name
+```
 
 ## MacOS X Pkg
 MacOS X includes the OpenSSL library, but depending on how recently you have patched your system, the version may be OpenSSL 0.9.8zh or 1.0.2l.  Run the following command to determine what version of OpenSSL you have:
