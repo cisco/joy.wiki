@@ -10,7 +10,7 @@ Run the script install-sh (as root, or using sudo) to install the package:
 
 If you run the script with no arguments, the default configuration, located at `install/options.cfg`, will be installed into the /usr/local/etc/joy directory and a joy user will be created that will own all data files.  When joy starts as root, it will drop privileges to the joy user.
 
-To have a different configuration file installed, provide the -c option to the install script:
+To have a different configuration file installed, provide the -c option:
 
 ```
 [joy]$ sudo ./install/install-sh -c full-path-config-file.cfg
