@@ -9,7 +9,5 @@
 ### Usage
 
 * [Using Joy](https://github.com/cisco/joy/wiki/Usage)
-
 * [Using Sleuth](https://github.com/cisco/joy/wiki/Using-sleuth)
-
 * [Analysis](https://github.com/cisco/joy/wiki/Analysis)
