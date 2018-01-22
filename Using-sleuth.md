@@ -17,20 +17,28 @@ The whole solution is broken into 2 parts. First, `sleuth_pkg` is a Python packa
 * Only show the selected JSON keys, along with their values.
 * Exclude any object that does not contain the keys.
 * The order of the objects is unchanged.
-* The values of each key will be shown in their entirety, i.e. if a value is an object, the whole object, and any sub-objects will be displayed.
 
 Example:
 ```
-$ ./sleuth example.json.gz --select "sa, da, pr"
+$ ./sleuth example.json.gz --select "sa,da,sp,dp,pr"
 ```
-This will only show the IP source address, destination address and protocol number for all objects.
+This will show the 5-tuple (source address, destination address, source port, destination port, protocol) identifier ONLY, for all flow JSON objects.
 
 ## Two-pass queries
-Use two joyq passes over the data files, in which the first pass uses `--tls_sec` to enrich the JSON records with the info about the security of the TLS sessions, and the second session uses the `--where` argument to select a particular classification, such as “legacy”, like this: 
+Due to the fixed order of the Sleuth processing stages, some queries will need to be performed in two passes.
+For instance, Sleuth performs the `--tls_sec` analysis after `--where` filtering. See the following...
 
-    $ ./sleuth ./test/pcaps/*.pcap --tls_sec > tmp.json 
-    $ ./sleuth tmp.json --select tls_sec --where "tls_sec{seclevel{classification}}=legacy" 
-    {"tls_sec": {"seclevel": {"concerns": ["CA not trusted: Internet Widgits Pty Ltd", "hash - SHA"], "classification": "legacy"}}} 
-    {"tls_sec": {"seclevel": {"concerns": ["CA not trusted: Internet Widgits Pty Ltd", "hash - SHA"], "classification": "legacy"}}}`
+Here the first pass uses `--tls_sec` to enrich the JSON records with TLS session security information:
+```
+$ ./sleuth ./test/pcaps/*.pcap --tls_sec > tmp.json
+```
 
-The reason that this doesn’t work in a single pass is that the --tls_sec enrichment is performed after the --where filtering within joyq.
+The second pass uses the `--where` argument to select a particular classification, such as “legacy”:
+```
+$ ./sleuth tmp.json --select tls_sec --where "tls_sec{seclevel{classification}}=legacy"
+```
+
+Example output:
+```
+{"tls_sec": {"seclevel": {"concerns": ["CA not trusted: Internet Widgits Pty Ltd", "hash - SHA"], "classification": "legacy"}}}
+```
