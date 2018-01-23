@@ -1,17 +1,48 @@
 ## Dependencies
 
-#### Linux (Ubuntu)
+### Linux (Ubuntu)
 ```
 sudo apt-get install build-essential libssl-dev libpcap-dev libcurl4-openssl-dev
 ```
-#### Windows
+### Windows
 Embedded within the `windows/` subdirectory.
 
-## Configure and Make
+### MacOS
+Before building Joy, you must install the OpenSSL development headers.  Run the following command to determine what version of OpenSSL you have:
+```
+openssl version
+```
+Download the appropriate tarball from openssl.org, extract it and prepare the header files.  For MacOS Sierra, you need the headers for OpenSSL 0.98zh.
+```
+curl -o openssl-0.9.8zh.tar.gz https://www.openssl.org/source/old/0.9.x/openssl-0.9.8zh.tar.gz
+```
+If you use MacPorts or Brew, you might have a newer OpenSSL version.  For example, for OpenSSL 1.0.2l, run the following:
+```
+curl -o openssl-1.0.2l.tar.gz https://www.openssl.org/source/old/1.0.2/openssl-1.0.2l.tar.gz
+```
 
+Once you have downloaded the OpenSSL tarball, extract it and run the configuration script.
+```
+tar zxf openssl-1.0.2l.tar.gz
+cd openssl-1.0.2l
+./config
+```
+
+## Configure and Make Joy
+
+Download the Joy source-code:
+```
+git clone https://github.com/cisco/joy.git
+cd joy
+```
+### Configure
 To configure the package, run in the main directory:
 ```
 [joy]$ ./config
+```
+On MacOS, specify the location of the OpenSSL headers you downloaded above:
+```
+[joy]$ ./config --ssl-path ../openssl-1.0.2l
 ```
 
 Resolve any dependencies that were not automatically found. Once resolved, re-run "./config" to ensure all dependencies were discovered.
@@ -25,6 +56,7 @@ Example turning compression off:
 
 More config options can be listed by entering --help.
 
+### Build
 To build the package, run "make" in the main directory:
 
 ```
@@ -38,6 +70,7 @@ There are many tools that can be used to work with gzip-compressed output, such 
 
 The main program for extracting data features from pcap files or live packet captures is the program joy, which occupies the src/ subdirectory. It is copied into the bin/ directory after a successful build. It can be run from that directory, or installed so that it will automatically run as a daemon on Linux or Mac OSX.
 
+## Notes
 ### MacOS
 Version 10.11 has more dependencies than 10.10; the OpenSSL header files are needed to build this package. You can install these header files via Mac Ports (https://www.macports.org/install.php) using the command `sudo port install openssl`.
 
