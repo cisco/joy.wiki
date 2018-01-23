@@ -12,15 +12,24 @@ Before building Joy, you must install the OpenSSL development headers.  Run the 
 ```
 openssl version
 ```
-Download the appropriate tarball from openssl.org, extract it and prepare the header files.  For MacOS Sierra, you need the headers for OpenSSL 0.98zh.
+Download the appropriate tarball from openssl.org, extract it and prepare the header files.
+#### MacOS Sierra native OpenSSL 0.9.8zh
+You need the headers for OpenSSL 0.9.8zh.
 ```
 curl -o openssl-0.9.8zh.tar.gz https://www.openssl.org/source/old/0.9.x/openssl-0.9.8zh.tar.gz
 ```
+Once you have downloaded the OpenSSL tarball, extract it and run the configuration script.
+```
+tar zxf openssl-0.9.8zh.tar.gz
+cd openssl-0.9.8zh
+./config
+```
+
+#### MacPorts or Brew OpenSSL 1.0.2l
 If you use MacPorts or Brew, you might have a newer OpenSSL version.  For example, for OpenSSL 1.0.2l, run the following:
 ```
 curl -o openssl-1.0.2l.tar.gz https://www.openssl.org/source/old/1.0.2/openssl-1.0.2l.tar.gz
 ```
-
 Once you have downloaded the OpenSSL tarball, extract it and run the configuration script.
 ```
 tar zxf openssl-1.0.2l.tar.gz
@@ -28,7 +37,7 @@ cd openssl-1.0.2l
 ./config
 ```
 
-## Configure and Make Joy
+## Download, Configure and Make Joy
 
 Download the Joy source-code:
 ```
@@ -36,13 +45,19 @@ git clone https://github.com/cisco/joy.git
 cd joy
 ```
 ### Configure
+#### Linux
 To configure the package, run in the main directory:
 ```
 [joy]$ ./config
 ```
-On MacOS, specify the location of the OpenSSL headers you downloaded above:
+#### MacOS
+Specify the location of the OpenSSL headers you downloaded above:
 ```
-[joy]$ ./config --ssl-path ../openssl-1.0.2l
+[joy]$ ./config --ssl-path /full/path/to/openssl-0.9.8zh/include/
+```
+or
+```
+[joy]$ ./config --ssl-path /full/path/to/openssl-1.0.2l/include/
 ```
 
 Resolve any dependencies that were not automatically found. Once resolved, re-run "./config" to ensure all dependencies were discovered.
