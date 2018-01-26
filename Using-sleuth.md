@@ -23,22 +23,3 @@ Example:
 $ ./sleuth example.json.gz --select "sa,da,sp,dp,pr"
 ```
 This will show the 5-tuple (source address, destination address, source port, destination port, protocol) identifier ONLY, for all flow JSON objects.
-
-## Two-pass queries
-Due to the fixed order of the Sleuth processing stages, some queries will need to be performed in two passes.
-For instance, Sleuth performs the `--tls_sec` analysis after `--where` filtering. See the following...
-
-Here the first pass uses `--tls_sec` to enrich the JSON records with TLS session security information:
-```
-$ ./sleuth ./test/pcaps/*.pcap --tls_sec > tmp.json
-```
-
-The second pass uses the `--where` argument to select a particular classification, such as “legacy”:
-```
-$ ./sleuth tmp.json --select tls_sec --where "tls_sec{seclevel{classification}}=legacy"
-```
-
-Example output:
-```
-{"tls_sec": {"seclevel": {"concerns": ["CA not trusted: Internet Widgits Pty Ltd", "hash - SHA"], "classification": "legacy"}}}
-```
