@@ -48,38 +48,38 @@ cd joy
 #### Linux
 To configure the package, run in the main directory:
 ```
-[joy]$ ./config
+[joy]$ ./configure --enable-gzip
 ```
 #### MacOS
 Specify the location of the OpenSSL headers you downloaded above:
 ```
-[joy]$ ./config --ssl-path /full/path/to/openssl-0.9.8zh/include/
+[joy]$ ./configure --enable-gzip --with-ssl-dir=/full/path/to/openssl-0.9.8zh/installed location
 ```
 or
 ```
-[joy]$ ./config --ssl-path /full/path/to/openssl-1.0.2l/include/
+[joy]$ ./config --enable-gzip --with-ssl-dir=/full/path/to/openssl-1.0.2l/installed location
 ```
 
-Resolve any dependencies that were not automatically found. Once resolved, re-run "./config" to ensure all dependencies were discovered.
+Resolve any dependencies that were not automatically found. Once resolved, re-run "./configure" to ensure all dependencies were discovered.
 
 You may specify the compression library to be used, or turn compression entirely off. Only the chosen library will be linked to, i.e. if compression is turned off, the gzip (bzip2, etc.) library will not need to be installed. The default is set to gzip.
 
-Example turning compression off:
+Example turning compression off (defaults to none):
 ```
-[joy]$ ./config -z none
+[joy]$ ./configure 
 ```
 
-More config options can be listed by entering --help.
+More configure options can be listed by entering ./configure --help.
 
 ### Build
-To build the package, run "make" in the main directory:
+To build the package, run "make clean;make" in the main directory:
 
 ```
-[joy]$ make
+[joy]$ make clean;make
 ```
 
 This will cause the programs, including "joy", to be compiled, linked, stripped, and
-copied into the `bin` directory as appropriate.
+copied into the `bin` directory as appropriate and libjoy is added to `lib` directory.
 
 There are many tools that can be used to work with gzip-compressed output, such as zless, gunzip, etc.  
 
